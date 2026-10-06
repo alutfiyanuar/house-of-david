@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Haircut — House Of David Salon</title>
+    <title>Haircut & Wash — House Of David Salon</title>
 
     <!-- Favicon -->
     <link
@@ -19,7 +19,7 @@
       rel="stylesheet"
     />
 
-    <!-- CSS (REVISI PATH) -->
+    <!-- CSS -->
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../css/service.css" />
   </head>
@@ -29,7 +29,7 @@
     <div class="announcement">
       <div class="wrap">
         <p>
-          <strong>DISKON 15%</strong> pembelian pertama — Kode:
+          ✨ <strong>DISKON 15%</strong> pembelian pertama — Kode:
           <code>DAVID15</code>
         </p>
       </div>
@@ -38,7 +38,6 @@
     <!-- ========== HEADER ========== -->
     <header class="header" id="header">
       <div class="wrap">
-        <!-- Logo (REVISI PATH) -->
         <a href="../index.html" class="logo">
           <img
             src="../img/logo.png"
@@ -56,21 +55,17 @@
         </a>
 
         <nav class="nav">
-          <!-- Services Dropdown (REVISI PATH) -->
           <div class="nav-dropdown">
             <a href="../index.html#services" class="nav-link">Services</a>
             <div class="dropdown-menu">
-              <a href="haircut.html">Haircut</a>
-              <a href="../index.html#services">Hair Styling</a>
-              <a href="../index.html#services">Hair Color</a>
-              <a href="../index.html#services">Hair Straightening</a>
-              <a href="../index.html#services">Hair Repair</a>
-              <a href="../index.html#services">Hair Perming</a>
-              <a href="../index.html#services">Hair & Scalp Treatment</a>
+              <a href="haircut.html">Haircut & Wash</a>
+              <a href="hair-styling.html">Hair Styling</a>
+              <a href="hair-color.html">Hair Color</a>
+              <a href="hair-texture.html">Hair Texture</a>
+              <a href="hair-treatment.html">Hair Treatment</a>
+              <a href="wellness.html">Wellness & Relaxation</a>
             </div>
           </div>
-
-          <!-- Concern Dropdown (REVISI PATH & FORMAT) -->
           <div class="nav-dropdown">
             <a href="../index.html#concern" class="nav-link">Concern</a>
             <div class="dropdown-menu">
@@ -88,8 +83,6 @@
               <a href="../index.html?concern=curly#shop">Curly</a>
             </div>
           </div>
-
-          <!-- Product Dropdown (REVISI PATH) -->
           <div class="nav-dropdown">
             <a href="../index.html#shop" class="nav-link">Product</a>
             <div class="dropdown-menu">
@@ -101,14 +94,11 @@
               <a href="../index.html?category=masque#shop">Masque</a>
             </div>
           </div>
-
-          <!-- Locations & Booking (REVISI PATH) -->
           <a href="../index.html#locations" class="nav-link">Locations</a>
           <a href="../index.html#booking" class="nav-link">Booking</a>
         </nav>
 
         <div class="header-actions">
-          <!-- Tombol Cart dengan Badge -->
           <button class="cart-btn" id="cartBtn" aria-label="Cart">
             <svg
               width="20"
@@ -124,7 +114,6 @@
             </svg>
             <span class="cart-badge" id="cartBadge">0</span>
           </button>
-
           <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
             <span></span><span></span><span></span>
           </button>
@@ -132,7 +121,7 @@
       </div>
     </header>
 
-    <!-- ========== MOBILE MENU (REVISI PATH) ========== -->
+    <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
       <nav>
         <a href="../index.html#services">Services</a>
@@ -147,13 +136,28 @@
       <!-- ========== SERVICE HEADER ========== -->
       <section class="service-header-minimal">
         <div class="wrap">
-          <h1 class="service-title-minimal">Haircut</h1>
+          <h1 class="service-title-minimal">Haircut & Wash</h1>
         </div>
       </section>
 
-      <!-- ========== TOGGLE GENDER ========== -->
+      <!-- ========== TOGGLE LAYANAN UTAMA ========== -->
       <section class="service-toggle-minimal">
         <div class="wrap">
+          <div class="toggle-tabs-minimal" id="serviceTabs">
+            <button class="toggle-tab-minimal is-active" data-service="haircut">
+              Haircut
+            </button>
+            <button class="toggle-tab-minimal" data-service="wash">
+              Hair Wash
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: HAIRCUT ========== -->
+      <section class="service-content-section" id="section-haircut">
+        <!-- Sub-toggle untuk Haircut -->
+        <div class="sub-toggle-wrap">
           <div class="toggle-tabs-minimal" id="genderTabs">
             <button class="toggle-tab-minimal is-active" data-gender="female">
               Female
@@ -167,13 +171,26 @@
             </button>
           </div>
         </div>
+
+        <div class="hairdresser-section-minimal">
+          <div class="wrap">
+            <div class="hairdresser-grid-minimal" id="hairdresserGrid"></div>
+          </div>
+        </div>
       </section>
 
-      <!-- ========== HAIRDRESSER GRID ========== -->
-      <section class="hairdresser-section-minimal">
-        <div class="wrap">
-          <div class="hairdresser-grid-minimal" id="hairdresserGrid">
-            <!-- Di-render oleh JavaScript -->
+      <!-- ========== SECTION: HAIR WASH ========== -->
+      <section class="service-content-section" id="section-wash" hidden>
+        <div class="service-price-card">
+          <div class="wrap">
+            <div class="price-card-content">
+              <h3 class="price-card-title">Hair Wash</h3>
+              <p class="price-card-desc">
+                Cuci rambut dengan sampo premium + blow dry ringan.
+              </p>
+              <div class="price-card-price">Rp 80.000</div>
+              <p class="price-card-note">Durasi ± 20 menit</p>
+            </div>
           </div>
         </div>
       </section>
@@ -182,8 +199,8 @@
       <section class="newsletter">
         <div class="wrap">
           <div class="newsletter-content">
-            <h2>Siap Untuk Potongan Baru?</h2>
-            <p>Booking sekarang dengan hairdresser pilihanmu via WhatsApp.</p>
+            <h2>Siap Untuk Perawatan Rambut?</h2>
+            <p>Booking sekarang dengan stylist pilihanmu via WhatsApp.</p>
             <a
               href="https://wa.me/628113250929"
               class="btn btn-primary btn-large"
@@ -198,7 +215,6 @@
     <footer class="footer">
       <div class="wrap">
         <div class="footer-grid">
-          <!-- Brand -->
           <div class="footer-brand">
             <a href="../index.html" class="logo">
               <span class="logo-main">House Of David</span>
@@ -206,8 +222,6 @@
             </a>
             <p>Authorized Kérastase Salon di Surabaya.</p>
           </div>
-
-          <!-- Locations -->
           <div class="footer-col">
             <h4>Our Locations</h4>
             <ul>
@@ -219,8 +233,6 @@
               </li>
             </ul>
           </div>
-
-          <!-- Contact -->
           <div class="footer-col">
             <h4>Contact</h4>
             <ul>
@@ -246,7 +258,6 @@
             </ul>
           </div>
         </div>
-
         <div class="footer-bottom">
           <p>© 2026 House Of David Salon Surabaya. All rights reserved.</p>
         </div>
@@ -262,9 +273,7 @@
           <button class="cart-close" id="cartClose">✕</button>
         </div>
         <div class="cart-body" id="cartBody">
-          <div class="cart-empty" id="cartEmpty">
-            <p>Your bag is empty</p>
-          </div>
+          <div class="cart-empty" id="cartEmpty"><p>Your bag is empty</p></div>
           <ul class="cart-list" id="cartList"></ul>
         </div>
         <div class="cart-foot" id="cartFoot" hidden>
@@ -294,7 +303,6 @@
       </svg>
     </a>
 
-    <!-- ========== JAVASCRIPT (REVISI PATH) ========== -->
     <script src="../data.js"></script>
     <script src="../js/haircut.js"></script>
   </body>

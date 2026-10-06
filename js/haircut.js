@@ -1,5 +1,6 @@
 /* ============================================================
-   HAIRCUT PAGE — Data & Logic (dengan Cart Drawer)
+   HAIRCUT & WASH PAGE — Data & Logic
+   Struktur: Data → Variables → Render Functions → Event Listeners
    ============================================================ */
 
 /* ---------- 1. DATA HAIRDRESSER ---------- */
@@ -9,85 +10,57 @@ const hairdressers = [
     name: "Mr. David",
     role: "Owner",
     photo: "../img/hairdresser/mr-david.jpg",
-    prices: {
-      female: 1250000,
-      male: 1000000,
-      bangs: 300000,
-      student: null,
-    },
+    prices: { female: 1250000, male: 1000000, bangs: 300000, student: null },
   },
   {
     id: "mr-daniel",
     name: "Mr. Daniel",
     role: "Owner",
     photo: "../img/hairdresser/mr-daniel.jpg",
-    prices: {
-      female: 600000,
-      male: 500000,
-      bangs: 175000,
-      student: null,
-    },
+    prices: { female: 600000, male: 500000, bangs: 175000, student: null },
   },
   {
     id: "top-hairdresser",
     name: "Top Hairdresser",
     role: "Assistant",
     photo: null,
-    prices: {
-      female: 400000,
-      male: 150000,
-      bangs: 70000,
-      student: null,
-    },
+    prices: { female: 400000, male: 150000, bangs: 70000, student: null },
   },
   {
     id: "hairdresser-1",
     name: "Hairdresser 1",
     role: "Assistant",
     photo: null,
-    prices: {
-      female: 350000,
-      male: 150000,
-      bangs: 70000,
-      student: 250000,
-    },
+    prices: { female: 350000, male: 150000, bangs: 70000, student: 250000 },
   },
   {
     id: "hairdresser-2",
     name: "Hairdresser 2",
     role: "Assistant",
     photo: null,
-    prices: {
-      female: 300000,
-      male: 125000,
-      bangs: 70000,
-      student: 200000,
-    },
+    prices: { female: 300000, male: 125000, bangs: 70000, student: 200000 },
   },
   {
     id: "hairdresser-3",
     name: "Hairdresser 3",
     role: "Assistant",
     photo: null,
-    prices: {
-      female: 250000,
-      male: 125000,
-      bangs: 70000,
-      student: 175000,
-    },
+    prices: { female: 250000, male: 125000, bangs: 70000, student: 175000 },
   },
 ];
 
-/* ---------- 2. VARIABEL ---------- */
+/* ---------- 2. VARIABLES ---------- */
 let currentGender = "female";
+let currentService = "haircut";
 let cart = JSON.parse(localStorage.getItem("hod_cart_v2") || "[]");
 
-/* ---------- 3. FUNGSI HAIRDRESSER ---------- */
+/* ---------- 3. HELPER FUNCTIONS ---------- */
 function formatRp(n) {
   if (n === null || n === undefined || n === "-") return "-";
   return "Rp " + n.toLocaleString("id-ID");
 }
 
+/* ---------- 4. RENDER HAIRDRESSER GRID ---------- */
 function renderHairdressers() {
   const grid = document.getElementById("hairdresserGrid");
   if (!grid) return;
@@ -129,19 +102,33 @@ function renderHairdressers() {
       <h3 class="hairdresser-name-minimal">${hd.name}</h3>
       <p class="hairdresser-role-minimal">${hd.role}</p>
       <div class="hairdresser-price-minimal" data-id="${hd.id}">
-        ${price !== null && price !== undefined && price !== "-" ? formatRp(price) : "-"}
+        ${price !== null && price !== undefined ? formatRp(price) : "-"}
       </div>
     `;
     grid.appendChild(item);
   });
 }
 
-function updatePrices(newGender) {
-  currentGender = newGender;
-  renderHairdressers();
+/* ---------- 5. SWITCH SERVICE SECTION ---------- */
+function switchService(service) {
+  currentService = service;
+
+  // Hide semua section
+  document.querySelectorAll(".service-content-section").forEach((section) => {
+    section.hidden = true;
+  });
+
+  // Show section yang dipilih
+  const targetSection = document.getElementById(`section-${service}`);
+  if (targetSection) targetSection.hidden = false;
+
+  // Jika Haircut, render ulang hairdresser grid
+  if (service === "haircut") {
+    renderHairdressers();
+  }
 }
 
-/* ---------- 4. CART FUNCTIONALITY ---------- */
+/* ---------- 6. CART FUNCTIONALITY ---------- */
 function saveCart() {
   localStorage.setItem("hod_cart_v2", JSON.stringify(cart));
 }
@@ -195,18 +182,13 @@ function renderCartItems() {
   if (cartList) {
     cartList.innerHTML = cart
       .map((item) => {
-        // Cari produk dari array global `products` (dari data.js)
         const p = products.find((x) => x.id.trim() === item.id.trim());
-
-        // Jika produk tidak ditemukan, tandai untuk dihapus
         if (!p) {
           needsCleanup = true;
           return "";
         }
-
         const itemTotal = p.price * item.qty;
         total += itemTotal;
-
         return `
           <li class="cart-item" data-id="${p.id.trim()}">
             <div class="cart-item-info">
@@ -228,7 +210,6 @@ function renderCartItems() {
       .join("");
   }
 
-  // Auto-cleanup: hapus item yang tidak ditemukan dari localStorage
   if (needsCleanup) {
     cart = cart.filter((item) =>
       products.find((x) => x.id.trim() === item.id.trim()),
@@ -257,21 +238,42 @@ function removeFromCart(id) {
   renderCartItems();
 }
 
-/* ---------- 5. EVENT LISTENERS ---------- */
+/* ---------- 7. EVENT LISTENERS ---------- */
 document.addEventListener("DOMContentLoaded", function () {
+  // Render awal
   renderHairdressers();
   updateCartBadge();
 
-  // Toggle Gender
+  // ===== TOGGLE LAYANAN UTAMA =====
+  const serviceTabs = document.getElementById("serviceTabs");
+  if (serviceTabs) {
+    serviceTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest(".toggle-tab-minimal");
+      if (!tab) return;
+
+      document
+        .querySelectorAll("#serviceTabs .toggle-tab-minimal")
+        .forEach((t) => {
+          t.classList.remove("is-active");
+        });
+      tab.classList.add("is-active");
+
+      switchService(tab.dataset.service);
+    });
+  }
+
+  // ===== TOGGLE GENDER (untuk Haircut) =====
   const genderTabs = document.getElementById("genderTabs");
   if (genderTabs) {
     genderTabs.addEventListener("click", (e) => {
       const tab = e.target.closest(".toggle-tab-minimal");
       if (!tab) return;
 
-      document.querySelectorAll(".toggle-tab-minimal").forEach((t) => {
-        t.classList.remove("is-active");
-      });
+      document
+        .querySelectorAll("#genderTabs .toggle-tab-minimal")
+        .forEach((t) => {
+          t.classList.remove("is-active");
+        });
       tab.classList.add("is-active");
 
       currentGender = tab.dataset.gender;
@@ -279,7 +281,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Cart Drawer Toggle
+  // ===== CART DRAWER =====
   const cartBtn = document.getElementById("cartBtn");
   const cartClose = document.getElementById("cartClose");
   const cartOverlay = document.getElementById("cartOverlay");
@@ -288,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (cartClose) cartClose.addEventListener("click", closeCart);
   if (cartOverlay) cartOverlay.addEventListener("click", closeCart);
 
-  // Cart Items Events (Delegation)
+  // Cart Items Events
   const cartListEl = document.getElementById("cartList");
   if (cartListEl) {
     cartListEl.addEventListener("click", (e) => {
@@ -297,7 +299,6 @@ document.addEventListener("DOMContentLoaded", function () {
         updateQty(qtyBtn.dataset.id, qtyBtn.dataset.act === "plus" ? 1 : -1);
         return;
       }
-
       const rm = e.target.closest(".cart-remove");
       if (rm) removeFromCart(rm.dataset.id);
     });
@@ -308,23 +309,20 @@ document.addEventListener("DOMContentLoaded", function () {
   if (checkoutBtn) {
     checkoutBtn.addEventListener("click", () => {
       if (cart.length === 0) return;
-
       let msg = "Halo House Of David, saya ingin order:%0A%0A";
       let total = 0;
-
       cart.forEach((item) => {
         const p = products.find((x) => x.id.trim() === item.id.trim());
         if (!p) return;
         total += p.price * item.qty;
         msg += `• ${p.name.trim()} (${p.size.trim()}) x${item.qty} = ${formatRp(p.price * item.qty)}%0A`;
       });
-
       msg += `%0A*Total: ${formatRp(total)}*`;
       window.open(`https://wa.me/628113250929?text=${msg}`, "_blank");
     });
   }
 
-  // Mobile Menu
+  // ===== MOBILE MENU =====
   const mobileToggle = document.getElementById("mobileToggle");
   const mobileMenu = document.getElementById("mobileMenu");
   if (mobileToggle && mobileMenu) {

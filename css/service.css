@@ -1,5 +1,5 @@
 /* ============================================================
-   SERVICE DETAIL PAGE — Clean & Minimalis (May May Style)
+   SERVICE DETAIL PAGE — Clean & Minimalis
    ============================================================ */
 
 /* ---------- 1. SERVICE HEADER MINIMAL ---------- */
@@ -19,7 +19,7 @@
 
 /* ---------- 2. TOGGLE MINIMAL ---------- */
 .service-toggle-minimal {
-  padding: 12px 0 48px;
+  padding: 20px 0 20px;
   background: var(--white);
   text-align: center;
 }
@@ -27,7 +27,7 @@
 .toggle-tabs-minimal {
   display: inline-flex;
   gap: 32px;
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 .toggle-tab-minimal {
@@ -52,7 +52,7 @@
   border-bottom-color: var(--text);
 }
 
-/* ---------- 3. HAIRDRESSER GRID (NO CARD BORDER) ---------- */
+/* ---------- 3. HAIRDRESSER GRID ---------- */
 .hairdresser-section-minimal {
   padding: 0 0 80px;
   background: var(--white);
@@ -136,6 +136,175 @@
   transform: translateY(-8px);
 }
 
+/* ---------- SERVICE SUBTITLE ---------- */
+.service-subtitle {
+  font-family: var(--f-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-soft);
+  margin-top: 12px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- SERVICE CONTENT SECTIONS ---------- */
+.service-content-section {
+  background: var(--white);
+  padding-bottom: 60px;
+  margin-top: -20px;
+}
+
+/* ---------- SUB TOGGLE WRAP ---------- */
+.sub-toggle-wrap {
+  text-align: center;
+  padding: 1px 0 32px;
+  background: var(--white);
+}
+
+/* ---------- PRICE CARD (Wash & Blow After) ---------- */
+.service-price-card {
+  padding: 40px 0;
+  background: var(--white);
+}
+
+.price-card-content {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 48px 32px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+
+.price-card-title {
+  font-family: var(--f-body);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.price-card-desc {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.price-card-price {
+  font-family: var(--f-body);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+}
+
+.price-card-note {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* ---------- PRICE TABLE (Blow Dry) ---------- */
+.service-price-table {
+  padding: 40px 0;
+  background: var(--white);
+}
+
+.price-table-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.price-table-title {
+  font-family: var(--f-body);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.price-table-note {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.price-table {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.price-table-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.price-table-row:last-child {
+  border-bottom: none;
+}
+
+.price-table-row.header-row {
+  background: var(--bg-dark);
+  color: var(--white);
+}
+
+.price-table-row.header-row .price-table-cell {
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+.price-table-cell {
+  padding: 20px 24px;
+  font-size: 0.95rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+}
+
+.price-table-cell strong {
+  font-weight: 500;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .price-card-content {
+    padding: 32px 24px;
+  }
+
+  .price-card-price {
+    font-size: 1.75rem;
+  }
+
+  .price-table-cell {
+    padding: 16px;
+    font-size: 0.85rem;
+  }
+
+  .price-table-row.header-row .price-table-cell {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .price-table-row {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .price-table-cell {
+    padding: 12px 8px;
+    font-size: 0.8rem;
+  }
+}
+
 /* ---------- 4. RESPONSIVE ---------- */
 @media (max-width: 1024px) {
   .hairdresser-grid-minimal {
@@ -178,5 +347,161 @@
 
   .toggle-tabs-minimal {
     gap: 20px;
+  }
+}
+/* ---------- MAKE UP PRICE GRID ---------- */
+.makeup-price-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 32px 0 16px;
+  padding: 24px;
+  background: var(--white);
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+}
+
+.makeup-price-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.makeup-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.makeup-value {
+  font-family: var(--f-body);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--accent-dark);
+}
+
+.makeup-price-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+@media (max-width: 480px) {
+  .makeup-price-grid {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .makeup-price-divider {
+    width: 40px;
+    height: 1px;
+  }
+}
+/* ---------- PRICE SUBTITLE (untuk Basic Color - Female/Male) ---------- */
+.price-subtitle {
+  font-family: var(--f-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+/* ---------- PRICE NOTE BOTTOM ---------- */
+.price-note-bottom {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-style: italic;
+  text-align: center;
+  margin-top: 24px;
+}
+/* ---------- BASIC COLOR SUB-TOGGLE ---------- */
+.basic-color-toggle-wrap {
+  text-align: center;
+  padding: 2px 0 32px;
+}
+
+.basic-color-table {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Responsive untuk sub-toggle */
+@media (max-width: 768px) {
+  .basic-color-toggle-wrap {
+    padding: 16px 0 24px;
+  }
+
+  .basic-color-table {
+    max-width: 100%;
+  }
+}
+/* ---------- PERMING SUB-TOGGLE ---------- */
+.perming-toggle-wrap {
+  text-align: center;
+  padding: 24px 0 32px;
+}
+
+.perming-table {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Responsive untuk sub-toggle */
+@media (max-width: 768px) {
+  .perming-toggle-wrap {
+    padding: 16px 0 24px;
+  }
+
+  .perming-table {
+    max-width: 100%;
+  }
+}
+/* ---------- HAIR REPAIR SUB-TOGGLE ---------- */
+.hair-repair-toggle-wrap {
+  text-align: center;
+  padding: 24px 0 32px;
+}
+
+.hair-repair-table {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Responsive untuk sub-toggle */
+@media (max-width: 768px) {
+  .hair-repair-toggle-wrap {
+    padding: 16px 0 24px;
+  }
+
+  .hair-repair-table {
+    max-width: 100%;
+  }
+}
+/* ---------- WELLNESS SUB-TOGGLE ---------- */
+.wellness-toggle-wrap {
+  text-align: center;
+  padding: 24px 0 32px;
+}
+
+.wellness-table {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Responsive untuk sub-toggle */
+@media (max-width: 768px) {
+  .wellness-toggle-wrap {
+    padding: 16px 0 24px;
+  }
+
+  .wellness-table {
+    max-width: 100%;
   }
 }
