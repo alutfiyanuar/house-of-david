@@ -121,14 +121,98 @@
       </div>
     </header>
 
-    <!-- Mobile Menu -->
+    <!-- ========== MOBILE MENU ========== -->
     <div class="mobile-menu" id="mobileMenu">
-      <nav>
-        <a href="../index.html#services">Services</a>
-        <a href="../index.html#concern">Concern</a>
-        <a href="../index.html#shop">Product</a>
-        <a href="../index.html#locations">Locations</a>
-        <a href="../index.html#booking">Booking</a>
+      <nav class="mobile-nav">
+        <!-- Services dengan Sub-menu -->
+        <div class="mobile-nav-item has-submenu">
+          <button class="mobile-nav-link" data-submenu="services">
+            Services
+            <svg
+              class="mobile-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="mobile-submenu" id="submenu-services">
+            <a href="haircut.html">Haircut & Wash</a>
+            <a href="hair-styling.html">Hair Styling</a>
+            <a href="hair-color.html">Hair Color</a>
+            <a href="hair-texture.html">Hair Texture</a>
+            <a href="hair-treatment.html">Hair Treatment</a>
+            <a href="wellness.html">Wellness & Relaxation</a>
+          </div>
+        </div>
+
+        <!-- Concern dengan Sub-menu -->
+        <div class="mobile-nav-item has-submenu">
+          <button class="mobile-nav-link" data-submenu="concern">
+            Concern
+            <svg
+              class="mobile-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="mobile-submenu" id="submenu-concern">
+            <a href="../index.html?concern=sensitive#shop">Sensitive</a>
+            <a href="../index.html?concern=dandruff#shop">Dandruff</a>
+            <a href="../index.html?concern=oily#shop">Oily</a>
+            <a href="../index.html?concern=hairloss#shop">Hairloss</a>
+            <a href="../index.html?concern=hairfall#shop">Hairfall</a>
+            <a href="../index.html?concern=colored#shop">Colored</a>
+            <a href="../index.html?concern=thinner#shop">Thinner Hair</a>
+            <a href="../index.html?concern=dry#shop">Dry</a>
+            <a href="../index.html?concern=damaged#shop">Damaged</a>
+            <a href="../index.html?concern=anti-aging#shop">Anti Aging</a>
+            <a href="../index.html?concern=frizzy#shop">Frizzy</a>
+            <a href="../index.html?concern=curly#shop">Curly</a>
+          </div>
+        </div>
+
+        <!-- Product dengan Sub-menu -->
+        <div class="mobile-nav-item has-submenu">
+          <button class="mobile-nav-link" data-submenu="product">
+            Product
+            <svg
+              class="mobile-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="mobile-submenu" id="submenu-product">
+            <a href="../index.html?category=shampoo#shop">Shampoo</a>
+            <a href="../index.html?category=fondant#shop"
+              >Fondant / Conditioner</a
+            >
+            <a href="../index.html?category=serum#shop">Serum</a>
+            <a href="../index.html?category=masque#shop">Masque</a>
+          </div>
+        </div>
+
+        <!-- Locations (langsung link) -->
+        <a href="../index.html#locations" class="mobile-nav-link">Locations</a>
+
+        <!-- Booking (langsung link) -->
+        <a href="../index.html#booking" class="mobile-nav-link">Booking</a>
       </nav>
     </div>
 
@@ -467,5 +551,6 @@
     <!-- ========== JAVASCRIPT ========== -->
     <script src="../data.js"></script>
     <script src="../js/wellness.js"></script>
+    <script src="../script.js"></script>
   </body>
 </html>

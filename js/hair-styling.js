@@ -1,6 +1,7 @@
 /* ============================================================
    HAIR STYLING PAGE — Logic
    Toggle: Blow Dry | Hair Do | Make Up
+   + Universal Mobile Menu dengan Submenu
    ============================================================ */
 
 /* ---------- 1. VARIABLES ---------- */
@@ -21,7 +22,64 @@ function switchService(service) {
   if (target) target.hidden = false;
 }
 
-/* ---------- 4. CART FUNCTIONALITY ---------- */
+/* ---------- 4. UNIVERSAL MOBILE MENU (Dengan Submenu) ---------- */
+function initMobileMenu() {
+  const mobileToggle = document.getElementById("mobileToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (!mobileToggle || !mobileMenu) return;
+
+  // Toggle buka/tutup menu utama
+  mobileToggle.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+    mobileToggle.classList.toggle("active");
+  });
+
+  // Toggle submenu (Services, Concern, Product)
+  const submenuButtons = mobileMenu.querySelectorAll("[data-submenu]");
+  submenuButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const submenuId = btn.dataset.submenu;
+      const submenu = document.getElementById(`submenu-${submenuId}`);
+      if (!submenu) return;
+
+      const isOpen = submenu.classList.contains("is-open");
+
+      // Tutup semua submenu lain
+      mobileMenu
+        .querySelectorAll(".mobile-submenu")
+        .forEach((sm) => sm.classList.remove("is-open"));
+      mobileMenu
+        .querySelectorAll("[data-submenu]")
+        .forEach((b) => b.classList.remove("is-open"));
+
+      // Buka submenu yang diklik (jika sebelumnya tertutup)
+      if (!isOpen) {
+        submenu.classList.add("is-open");
+        btn.classList.add("is-open");
+      }
+    });
+  });
+
+  // Tutup menu saat link submenu diklik
+  mobileMenu.querySelectorAll(".mobile-submenu a").forEach((a) => {
+    a.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      mobileToggle.classList.remove("active");
+    });
+  });
+
+  // Tutup menu saat link biasa diklik (Locations, Booking)
+  mobileMenu.querySelectorAll("a.mobile-nav-link").forEach((a) => {
+    a.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      mobileToggle.classList.remove("active");
+    });
+  });
+}
+
+/* ---------- 5. CART FUNCTIONALITY ---------- */
 function saveCart() {
   localStorage.setItem("hod_cart_v2", JSON.stringify(cart));
 }
@@ -131,11 +189,13 @@ function removeFromCart(id) {
   renderCartItems();
 }
 
-/* ---------- 5. EVENT LISTENERS ---------- */
+/* ---------- 6. EVENT LISTENERS ---------- */
 document.addEventListener("DOMContentLoaded", function () {
+  // Inisialisasi Mobile Menu & Cart Badge
+  initMobileMenu();
   updateCartBadge();
 
-  // Toggle Layanan
+  // Toggle Layanan Utama (Blow Dry / Hair Do / Make Up)
   const serviceTabs = document.getElementById("serviceTabs");
   if (serviceTabs) {
     serviceTabs.addEventListener("click", (e) => {
@@ -191,22 +251,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       msg += `%0A*Total: ${formatRp(total)}*`;
       window.open(`https://wa.me/628113250929?text=${msg}`, "_blank");
-    });
-  }
-
-  // Mobile Menu
-  const mobileToggle = document.getElementById("mobileToggle");
-  const mobileMenu = document.getElementById("mobileMenu");
-  if (mobileToggle && mobileMenu) {
-    mobileToggle.addEventListener("click", () => {
-      mobileMenu.classList.toggle("open");
-      mobileToggle.classList.toggle("active");
-    });
-    mobileMenu.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        mobileMenu.classList.remove("open");
-        mobileToggle.classList.remove("active");
-      });
     });
   }
 });
