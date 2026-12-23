@@ -1,5 +1,6 @@
 /* ============================================================
-   HOUSE OF DAVID — script.js (Main Page + Universal Mobile Menu)
+   HOUSE OF DAVID — script.js (Main Page)
+   Struktur: Variables → Helpers → Products → Cart → Mobile Menu → Hero → Concern → Events → Init
    ============================================================ */
 
 /* ---------- 1. VARIABLES ---------- */
@@ -7,6 +8,10 @@ let activeFilter = "all";
 let currentPage = 1;
 const productsPerPage = 12;
 let cart = JSON.parse(localStorage.getItem("hod_cart_v2") || "[]");
+
+// Search state (BARU)
+let searchKeyword = "";
+let searchDebounceTimer = null;
 
 /* ---------- 2. HELPER FUNCTIONS ---------- */
 function formatRp(n) {
@@ -36,22 +41,52 @@ function showToast(message) {
   }, 2000);
 }
 
-/* ---------- 3. PRODUCT RENDERING (Hanya di index.html) ---------- */
+/* ---------- 3. PRODUCT RENDERING ---------- */
 function renderProducts() {
   const grid = document.getElementById("productGrid");
-  if (!grid) return; // Skip jika tidak ada element (halaman bukan index)
-
+  if (!grid) return;
   const pagination = document.getElementById("pagination");
   grid.innerHTML = "";
 
-  const filtered = products.filter(
+  // Filter by category
+  let filtered = products.filter(
     (p) => activeFilter === "all" || p.folder.trim() === activeFilter,
   );
 
+  // Filter by search keyword (BARU)
+  if (searchKeyword.trim()) {
+    const keyword = searchKeyword.trim().toLowerCase();
+    filtered = filtered.filter((p) => {
+      const searchFields = [p.name, p.size, p.concern, p.folder, p.desc]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return searchFields.includes(keyword);
+    });
+  }
+
+  // Update active tab
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.classList.remove("is-active");
     if (tab.dataset.cat === activeFilter) tab.classList.add("is-active");
   });
+
+  // No results state (BARU)
+  if (filtered.length === 0 && searchKeyword.trim()) {
+    grid.innerHTML = `
+      <div class="search-no-results">
+        <h3>Produk Tidak Ditemukan</h3>
+        <p>Tidak ada produk yang cocok dengan "<span class="keyword">${searchKeyword.trim()}</span>".</p>
+        <button class="btn btn-primary" onclick="clearSearch()">Clear Search</button>
+      </div>
+    `;
+    if (pagination) {
+      pagination.classList.add("hidden");
+      pagination.innerHTML = "";
+    }
+    updateSearchInfo();
+    return;
+  }
 
   const totalPages = Math.ceil(filtered.length / productsPerPage);
   if (currentPage > totalPages) currentPage = 1;
@@ -91,8 +126,39 @@ function renderProducts() {
   });
 
   renderPagination(totalPages, pagination);
+  updateSearchInfo();
 }
 
+/* ---------- 4. SEARCH INFO (BARU) ---------- */
+function updateSearchInfo() {
+  const infoEl = document.getElementById("searchInfo");
+  if (!infoEl) return;
+
+  if (!searchKeyword.trim()) {
+    infoEl.innerHTML = "";
+    return;
+  }
+
+  const count = document.querySelectorAll("#productGrid .product-card").length;
+  if (count === 0) {
+    infoEl.innerHTML = "";
+  } else {
+    infoEl.innerHTML = `Menampilkan <strong>${count}</strong> hasil untuk "<strong class="keyword">${searchKeyword.trim()}</strong>"`;
+  }
+}
+
+function clearSearch() {
+  const searchInput = document.getElementById("productSearch");
+  const searchClear = document.getElementById("searchClear");
+  if (searchInput) searchInput.value = "";
+  if (searchClear) searchClear.hidden = true;
+  searchKeyword = "";
+  currentPage = 1;
+  renderProducts();
+  updateSearchInfo();
+}
+
+/* ---------- 5. PAGINATION ---------- */
 function renderPagination(totalPages, container) {
   if (!container) return;
   if (totalPages <= 1) {
@@ -191,7 +257,7 @@ function scrollToProducts() {
     shopSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ---------- 4. CART FUNCTIONALITY ---------- */
+/* ---------- 6. CART FUNCTIONALITY ---------- */
 function saveCart() {
   localStorage.setItem("hod_cart_v2", JSON.stringify(cart));
 }
@@ -309,19 +375,17 @@ function closeCart() {
   }
 }
 
-/* ---------- 5. UNIVERSAL MOBILE MENU (Dengan Submenu) ---------- */
+/* ---------- 7. MOBILE MENU ---------- */
 function initMobileMenu() {
   const mobileToggle = document.getElementById("mobileToggle");
   const mobileMenu = document.getElementById("mobileMenu");
   if (!mobileToggle || !mobileMenu) return;
 
-  // Toggle buka/tutup menu utama
   mobileToggle.addEventListener("click", () => {
     mobileMenu.classList.toggle("open");
     mobileToggle.classList.toggle("active");
   });
 
-  // Toggle submenu (Services, Concern, Product)
   const submenuButtons = mobileMenu.querySelectorAll("[data-submenu]");
   submenuButtons.forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -332,8 +396,6 @@ function initMobileMenu() {
       if (!submenu) return;
 
       const isOpen = submenu.classList.contains("is-open");
-
-      // Tutup semua submenu lain
       mobileMenu
         .querySelectorAll(".mobile-submenu")
         .forEach((sm) => sm.classList.remove("is-open"));
@@ -341,7 +403,6 @@ function initMobileMenu() {
         .querySelectorAll("[data-submenu]")
         .forEach((b) => b.classList.remove("is-open"));
 
-      // Buka submenu yang diklik (jika sebelumnya tertutup)
       if (!isOpen) {
         submenu.classList.add("is-open");
         btn.classList.add("is-open");
@@ -349,7 +410,6 @@ function initMobileMenu() {
     });
   });
 
-  // Tutup menu saat link submenu diklik
   mobileMenu.querySelectorAll(".mobile-submenu a").forEach((a) => {
     a.addEventListener("click", () => {
       mobileMenu.classList.remove("open");
@@ -357,7 +417,6 @@ function initMobileMenu() {
     });
   });
 
-  // Tutup menu saat link biasa diklik (Locations, Booking)
   mobileMenu.querySelectorAll("a.mobile-nav-link").forEach((a) => {
     a.addEventListener("click", () => {
       mobileMenu.classList.remove("open");
@@ -366,7 +425,7 @@ function initMobileMenu() {
   });
 }
 
-/* ---------- 6. HERO SLIDESHOW (Hanya di index.html) ---------- */
+/* ---------- 8. HERO SLIDESHOW ---------- */
 function initHeroSlideshow() {
   const heroTrack = document.getElementById("heroTrack");
   const heroSlides = document.querySelectorAll(".hero-slide");
@@ -434,7 +493,7 @@ function initHeroSlideshow() {
   startAutoSlide();
 }
 
-/* ---------- 7. CONCERN HORIZONTAL SCROLL (Hanya di index.html) ---------- */
+/* ---------- 9. CONCERN HORIZONTAL SCROLL ---------- */
 function initConcernScroll() {
   const concernGrid = document.getElementById("concernGrid");
   const concernPrevBtn = document.getElementById("concernPrev");
@@ -471,14 +530,13 @@ function initConcernScroll() {
   updateScrollState();
 }
 
-/* ---------- 8. EVENT LISTENERS ---------- */
+/* ---------- 10. EVENT LISTENERS ---------- */
 document.addEventListener("DOMContentLoaded", function () {
-  // ===== INISIALISASI UNIVERSAL (Semua Halaman) =====
+  // ===== INISIALISASI UNIVERSAL =====
   initMobileMenu();
   updateCartUI();
 
-  // ===== KHUSUS INDEX.HTML =====
-  // Auto-filter dari URL
+  // ===== AUTO-FILTER DARI URL =====
   const urlParams = new URLSearchParams(window.location.search);
   const categoryFromUrl = urlParams.get("category");
   if (categoryFromUrl) {
@@ -495,7 +553,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 100);
   }
 
-  // Filter tabs
+  // ===== SEARCH FUNCTIONALITY (BARU) =====
+  const searchInput = document.getElementById("productSearch");
+  const searchClear = document.getElementById("searchClear");
+
+  if (searchInput) {
+    // Auto-search dengan debounce 300ms
+    searchInput.addEventListener("input", (e) => {
+      const value = e.target.value;
+      if (searchClear) searchClear.hidden = value.length === 0;
+
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        searchKeyword = value;
+        currentPage = 1;
+        renderProducts();
+      }, 300);
+    });
+
+    // Enter key: instant search
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        clearTimeout(searchDebounceTimer);
+        searchKeyword = searchInput.value;
+        currentPage = 1;
+        renderProducts();
+      }
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      searchClear.hidden = true;
+      searchKeyword = "";
+      currentPage = 1;
+      renderProducts();
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  // ===== FILTER TABS =====
   const filterTabs = document.getElementById("filterTabs");
   if (filterTabs) {
     filterTabs.addEventListener("click", (e) => {
@@ -507,6 +606,12 @@ document.addEventListener("DOMContentLoaded", function () {
       tab.classList.add("is-active");
       activeFilter = tab.dataset.cat;
       currentPage = 1;
+
+      // Reset search saat ganti filter (BARU)
+      searchKeyword = "";
+      if (searchInput) searchInput.value = "";
+      if (searchClear) searchClear.hidden = true;
+
       renderProducts();
       const newUrl =
         activeFilter === "all"
@@ -516,7 +621,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Cart drawer toggle
+  // ===== CART BUTTONS =====
   const cartBtn = document.getElementById("cartBtn");
   const cartClose = document.getElementById("cartClose");
   const cartOverlay = document.getElementById("cartOverlay");
@@ -524,7 +629,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (cartClose) cartClose.addEventListener("click", closeCart);
   if (cartOverlay) cartOverlay.addEventListener("click", closeCart);
 
-  // Cart items events
   const cartListEl = document.getElementById("cartList");
   if (cartListEl) {
     cartListEl.addEventListener("click", (e) => {
@@ -538,7 +642,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Checkout button
   const checkoutBtn = document.getElementById("checkoutBtn");
   if (checkoutBtn) {
     checkoutBtn.addEventListener("click", () => {
@@ -556,7 +659,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Add to cart delegation
+  // ===== ADD TO CART DELEGATION =====
   document.addEventListener("click", (e) => {
     const addBtn = e.target.closest(
       ".btn-add-cart, .btn-add-to-cart, .btn-add-quick",
@@ -567,12 +670,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Hero slideshow (hanya di index.html)
+  // ===== HERO SLIDESHOW =====
   initHeroSlideshow();
 
-  // Concern scroll (hanya di index.html)
+  // ===== CONCERN SCROLL =====
   initConcernScroll();
 
-  // Render products (hanya di index.html)
+  // ===== RENDER PRODUCTS =====
   renderProducts();
 });

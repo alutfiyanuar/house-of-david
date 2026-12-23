@@ -25,21 +25,21 @@ const hairdressers = [
     name: "Top Hairdresser",
     role: "Assistant",
     photo: null,
-    prices: { female: 400000, male: 150000, bangs: 70000, student: null },
+    prices: { female: 400000, male: 150000, bangs: 70000, student: 250000 },
   },
   {
     id: "hairdresser-1",
     name: "Hairdresser 1",
     role: "Assistant",
     photo: null,
-    prices: { female: 350000, male: 150000, bangs: 70000, student: 250000 },
+    prices: { female: 350000, male: 150000, bangs: 70000, student: 200000 },
   },
   {
     id: "hairdresser-2",
     name: "Hairdresser 2",
     role: "Assistant",
     photo: null,
-    prices: { female: 300000, male: 125000, bangs: 70000, student: 200000 },
+    prices: { female: 300000, male: 125000, bangs: 70000, student: 175000 },
   },
   {
     id: "hairdresser-3",
@@ -47,6 +47,13 @@ const hairdressers = [
     role: "Assistant",
     photo: null,
     prices: { female: 250000, male: 125000, bangs: 70000, student: 175000 },
+  },
+  {
+    id: "hairdresser-4",
+    name: "Hairdresser 4",
+    role: "Assistant",
+    photo: null,
+    prices: { female: 200000, male: 100000, bangs: 70000, student: 150000 },
   },
 ];
 

@@ -128,7 +128,7 @@ async function renderProductPage() {
   if (howToUseEl && product.howToUse) {
     howToUseEl.innerHTML = product.howToUse
       .filter((item) => item.trim() !== "")
-      .map((item) => `<li>${item.trim()}</li>`)
+      .map((item) => `<li>  ${item.trim()}</li>`)
       .join("");
   }
 
